@@ -1,0 +1,60 @@
+{
+  "schema": "copperpilot/design-oracle/v1",
+  "project": "air-mouse-18-nov",
+  "target_kicad_version": "10.0.3",
+  "fab_house": "lioncircuits",
+  "fab_tier_target": "flash_1_2d_enig_2layer_top_smt",
+  "references": [
+    {
+      "id": "rea-hardware",
+      "url": "https://github.com/CopperPilot/rea-hardware.git",
+      "commit": "e3793f001cd0c0cab07b0a70ace91d5a2e3630dd",
+      "license": "MIT",
+      "disposition": "exact_reference",
+      "identity_disposition": "allowed",
+      "scope": ["rea/spec.yaml", "fab/lioncircuits.yaml", "tests/test_design.py", "tests/conftest.py", "case/generate_case.py"]
+    },
+    {
+      "id": "atomic14-basic-esp32s3-dev-board",
+      "url": "https://github.com/atomic14/basic-esp32s3-dev-board.git",
+      "commit": "7b4804ac3e3b1a7c06fe8769bbc428b05883af2c",
+      "license": "MIT",
+      "disposition": "adapted_partial_reference",
+      "identity_disposition": "sanitized",
+      "scope": ["ESP32-S3-WROOM-1 pinout", "native USB IO19/IO20", "5.1k CC1/CC2", "EN RC reset", "IO0 boot", "PCB edge antenna keepout"]
+    },
+    {
+      "id": "heypcb-esp32-s3-devkit",
+      "url": "https://github.com/HeyPCB/esp32-s3-devkit.git",
+      "commit": "4b01b335b4ec1e0c9e189e1b368ceb6301be8c96",
+      "license": "MIT",
+      "disposition": "adapted_partial_reference",
+      "identity_disposition": "sanitized",
+      "scope": ["USB-C 16P receptacle", "USBLC6-4SC6Y VBUS+D+/D- ESD protection", "button RC hardware debounce"]
+    },
+    {
+      "id": "gabouin-perdican",
+      "url": "https://github.com/Gabouin/perdican.git",
+      "commit": "b11cc6e8f62889fa7b4b2eb302201418d848a0cc",
+      "license": "MIT",
+      "disposition": "adapted_partial_reference",
+      "identity_disposition": "sanitized",
+      "scope": ["LSM6DSLTR LGA-14 3.3V I2C 0x6A wiring", "100nF VDD/VDDIO decoupling", "INT1/INT2 interrupts"]
+    }
+  ],
+  "decisions": {
+    "board_dimensions_mm": [100.0, 34.0],
+    "board_corner_radius_mm": 4.0,
+    "panelization": "2x1 grid -> 100.0 x 87.0 mm (>= 100 x 50 mm LionCircuits machine assembly floor)",
+    "drc_rules": {
+      "min_track_width_mm": 0.2032,
+      "min_clearance_mm": 0.2032,
+      "min_via_drill_mm": 0.40,
+      "min_via_diameter_mm": 0.75,
+      "min_via_annular_width_mm": 0.175,
+      "min_copper_edge_clearance_mm": 0.40
+    },
+    "lipo_charge_current_ma": 227.3,
+    "lipo_prog_resistor_ohm": 4400
+  }
+}

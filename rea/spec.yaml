@@ -1,0 +1,181 @@
+schema_version: rea-hardware/spec/v1
+product:
+  slug: air-mouse-18-nov
+  name: Wireless Handheld AirMouse
+  summary: "2-layer top-only SMT ESP32-S3 + LSM6DSL BLE/USB-HID air mouse wand with 500 mAh 602030 LiPo and snap-fit 3D-printed enclosure"
+  category: handheld input device
+
+inputs:
+  images:
+    - inputs/airmouse-layout-ref.jpg
+  prompt: inputs/prompt.md
+
+envelope:
+  width_mm: 105.0
+  height_mm: 39.0
+  depth_mm: 18.5
+  corner_radius_mm: 6.5
+  derivation: "100.0 x 34.0 mm R4.0 wand PCB (sized for 2x1 = 100 x 87 mm LionCircuits SMT panel) + 0.5 mm perimeter clearance + 2.0 mm shell wall = 105.0 x 39.0 mm; Z stack = 1.8 mm bottom floor + 6.0 mm 602030 LiPo + 1.5 mm air gap + 1.6 mm PCB + 5.8 mm top component/actuator clearance + 1.8 mm top deck = 18.5 mm"
+  front_origin_world_mm: [-2.5, 2.5, 9.2]
+
+fidelity:
+  brand_marks_excluded:
+    - logitech
+    - gyration
+    - steelseries
+    - razer
+    - corsair
+  out_of_scope:
+    - production BLE/USB HID firmware application code
+    - injection-molding draft-angle tooling
+  dimensions:
+    - {name: overall wand length, kind: overall_width, value_mm: 105.0, tol_mm: 1.0, source: "100 mm PCB + 2x(0.5 clearance + 2.0 wall)"}
+    - {name: overall wand width, kind: overall_height, value_mm: 39.0, tol_mm: 1.0, source: "34 mm PCB + 2x(0.5 clearance + 2.0 wall)"}
+    - {name: overall wand thickness, kind: overall_depth, value_mm: 18.5, tol_mm: 1.0, source: "602030 6 mm LiPo + 1.6 mm PCB + top controls + 1.8 mm shells"}
+    - {name: outer corner radius, kind: corner_radius, value_mm: 6.5, tol_mm: 1.0, source: "concentric with R4.0 PCB corner + 2.5 mm wall/clearance"}
+  must_match:
+    - {id: F1, name: left click button, kind: button, view: front, center_mm: [67.5, 12.0], size_mm: [12.0, 10.0], implement: pcb+case, source: prompt, confidence: high}
+    - {id: F2, name: right click button, kind: button, view: front, center_mm: [67.5, 27.0], size_mm: [12.0, 10.0], implement: pcb+case, source: prompt, confidence: high}
+    - {id: F3, name: scroll mode button, kind: button, view: front, center_mm: [54.5, 19.5], size_mm: [8.5, 8.5], implement: pcb+case, source: prompt, confidence: high}
+    - {id: F4, name: recenter trigger button, kind: button, view: front, center_mm: [44.5, 19.5], size_mm: [8.5, 8.5], implement: pcb+case, source: prompt, confidence: high}
+    - {id: F5, name: USB-C charging and HID port, kind: port, view: left, center_mm: [19.5, 6.0], size_mm: [9.8, 4.0], implement: pcb+case, source: prompt, confidence: high}
+    - {id: F6, name: side power slide switch, kind: switch, view: top, center_mm: [27.5, 6.4], size_mm: [7.6, 3.4], implement: pcb+case, source: prompt, confidence: high}
+    - {id: F7, name: charge indicator LED window, kind: led, view: front, center_mm: [18.5, 11.5], size_mm: [2.2, 2.2], implement: pcb+case, source: prompt, confidence: high}
+    - {id: F8, name: status BLE LED window, kind: led, view: front, center_mm: [60.5, 19.5], size_mm: [2.2, 2.2], implement: pcb+case, source: prompt, confidence: high}
+
+fab:
+  profile: lioncircuits
+  layers: 2
+  thickness_mm: 1.6
+  assembly_sides: [top]
+
+electrical:
+  mcu: "ESP32-S3 (ESP32-S3-WROOM-1 8 MB Flash, BLE 5.0 + Native USB 2.0 FS HID)"
+  power: "USB-C 5 V (5.1k CC1/CC2) + USBLC6-4SC6Y ESD -> MCP73831T-2ACI/OT 227 mA 1S LiPo charger (4.4k PROG) + DMP3099L-7/MBR0540 automatic load share -> PCM12SMTR slide switch -> AP2112K-3.3TRG1 600 mA LDO"
+  blocks:
+    - id: usb_esd
+      purpose: "USB-C 16P 5 V & Full-Speed data entry, 5.1 kOhm CC1/CC2 sink pulldowns, USBLC6-4SC6Y VBUS+D+/D- ESD clamp"
+      key_parts: [LC-USB-TYPEC-16PIN-CONNECTOR, USBLC6-4SC6Y, RC0603FR-07 5K1L]
+      reference: "https://github.com/HeyPCB/esp32-s3-devkit (MIT, rev 4b01b335)"
+    - id: power_charger
+      purpose: "MCP73831 227 mA LiPo CC/CV charger, JST-PH battery header, DMP3099L-7 P-FET + MBR0540 Schottky load sharing, PCM12SMTR EN switch, AP2112K-3.3 LDO"
+      key_parts: [mcp73831t-2aci/ot, DMP3099L-7, MBR0540, ap2112k-3.3trg1, PCM12SMTR, S2B-PH-SM4-TB (LF)(SN)]
+      reference: "Microchip DS20001984H & Diodes AP2112 datasheets"
+    - id: mcu_core
+      purpose: "ESP32-S3-WROOM-1 BLE/USB HID controller, EN RC reset, IO0 boot button, 470k/470k VBAT_ADC divider"
+      key_parts: [ESP32-S3, RC0603FR-10470KL, KMR211NGLFS]
+      reference: "https://github.com/atomic14/basic-esp32s3-dev-board (MIT, rev 7b4804ac)"
+    - id: imu_6axis
+      purpose: "LSM6DSLTR 6-axis 3D accelerometer + 3D gyroscope on 400 kHz I2C (0x6A) with 2.2k pull-ups and INT1/INT2 wake lines"
+      key_parts: [LSM6DSLTR, ERA3AEB222V]
+      reference: "https://github.com/Gabouin/perdican (MIT, rev b11cc6e8)"
+    - id: ui_controls
+      purpose: "4 ergonomic top tactile switches (L, R, Scroll, Recenter) with hardware RC debounce + Boot/Reset service buttons + Charge/Status LEDs"
+      key_parts: [KMR211NGLFS, 19-21/W1D-ANPHY/3T, CR0603-FX-1001ELF]
+      reference: "https://github.com/HeyPCB/esp32-s3-devkit (MIT, rev 4b01b335)"
+  nets_must_connect:
+    - ["J1.A6", "U5.1"]
+    - ["J1.A7", "U5.3"]
+    - ["U5.6", "U1.IO20"]
+    - ["U5.4", "U1.IO19"]
+    - ["U3.3", "J2.1"]
+    - ["U4.5", "U1.3V3"]
+    - ["U2.13", "U1.IO9"]
+    - ["U2.14", "U1.IO8"]
+    - ["U2.4", "U1.IO4"]
+    - ["U2.9", "U1.IO5"]
+
+board:
+  width_mm: 100.0
+  height_mm: 34.0
+  corner_radius_mm: 4.0
+  mounting_holes:
+    - {x_mm: 12.0, y_mm: 4.0, drill_mm: 2.2, plated: false}
+    - {x_mm: 12.0, y_mm: 30.0, drill_mm: 2.2, plated: false}
+    - {x_mm: 72.0, y_mm: 4.0, drill_mm: 2.2, plated: false}
+    - {x_mm: 72.0, y_mm: 30.0, drill_mm: 2.2, plated: false}
+  placement:
+    - {ref: J1, role: usb_c, side: top, x_mm: 3.68, y_mm: 17.0, rot_deg: 270, tolerance_mm: 0.6, feature: F5, mates: "-x", mates_source: "GCT USB4105 drawing: mouth at +y_local = -x_board at 270 deg"}
+    - {ref: SW1, role: power_switch, side: top, x_mm: 25.0, y_mm: 2.0, rot_deg: 180, tolerance_mm: 0.6, feature: F6}
+    - {ref: D2, role: chg_led, side: top, x_mm: 16.0, y_mm: 9.0, rot_deg: 0, tolerance_mm: 0.8, feature: F7}
+    - {ref: J2, role: battery_jst, side: top, x_mm: 22.0, y_mm: 27.0, rot_deg: 90, tolerance_mm: 1.5, mates: "+x", mates_source: "JST S2B-PH-SM4-TB horizontal: mouth faces +x interior wire channel"}
+    - {ref: U2, role: imu_6axis, side: top, x_mm: 32.0, y_mm: 17.0, rot_deg: 0, tolerance_mm: 1.0}
+    - {ref: SW5, role: btn_recenter, side: top, x_mm: 42.0, y_mm: 17.0, rot_deg: 0, tolerance_mm: 0.6, feature: F4}
+    - {ref: SW4, role: btn_scroll, side: top, x_mm: 52.0, y_mm: 17.0, rot_deg: 0, tolerance_mm: 0.6, feature: F3}
+    - {ref: D3, role: status_led, side: top, x_mm: 58.0, y_mm: 17.0, rot_deg: 0, tolerance_mm: 0.8, feature: F8}
+    - {ref: SW2, role: btn_left, side: top, x_mm: 65.0, y_mm: 9.5, rot_deg: 0, tolerance_mm: 0.6, feature: F1}
+    - {ref: SW3, role: btn_right, side: top, x_mm: 65.0, y_mm: 24.5, rot_deg: 0, tolerance_mm: 0.6, feature: F2}
+    - {ref: U1, role: mcu_ble_usb, side: top, x_mm: 87.25, y_mm: 17.0, rot_deg: 270, tolerance_mm: 0.8}
+  max_component_height_mm:
+    top: 5.8
+    bottom: 0.0
+
+bom:
+  - {refs: [U1], role: mcu_ble_usb, mpn: "ESP32-S3", footprint: "air_mouse:ESP32-S3-WROOM-1", description: "Espressif ESP32-S3-WROOM-1 8 MB Flash BLE 5 + USB 2.0 MCU Module"}
+  - {refs: [U2], role: imu_6axis, mpn: "LSM6DSLTR", footprint: "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y", description: "STMicroelectronics 6-Axis MEMS Accelerometer + Gyroscope LGA-14"}
+  - {refs: [U3], role: lipo_charger, mpn: "mcp73831t-2aci/ot", footprint: "Package_TO_SOT_SMD:SOT-23-5", description: "Microchip 1S Li-Ion/LiPo CC/CV Charge Controller SOT-23-5"}
+  - {refs: [U4], role: ldo_3v3, mpn: "ap2112k-3.3trg1", footprint: "Package_TO_SOT_SMD:SOT-23-5", description: "Diodes Inc 600 mA Low-Dropout 3.3 V Regulator SOT-23-5"}
+  - {refs: [U5], role: usb_esd, mpn: "USBLC6-4SC6Y", footprint: "Package_TO_SOT_SMD:SOT-23-6", description: "STMicroelectronics Low-Capacitance USB 2.0 + VBUS ESD Protection SOT-23-6"}
+  - {refs: [Q1], role: pfet_loadshare, mpn: "DMP3099L-7", footprint: "Package_TO_SOT_SMD:SOT-23", description: "Diodes Inc P-Channel Enhancement MOSFET -30V -3.8A SOT-23"}
+  - {refs: [D1], role: schottky_vbus, mpn: "MBR0540", footprint: "Diode_SMD:D_SOD-123", description: "40 V 0.5 A Schottky Barrier Rectifier SOD-123"}
+  - {refs: [D2, D3], role: indicator_led, mpn: "19-21/W1D-ANPHY/3T", footprint: "LED_SMD:LED_0603_1608Metric", description: "Everlight 0603 White SMD Indicator LED"}
+  - {refs: [J1], role: usb_c, mpn: "LC-USB-TYPEC-16PIN-CONNECTOR", footprint: "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal", description: "USB Type-C 16-Pin Receptacle Horizontal Top-Mount"}
+  - {refs: [J2], role: battery_jst, mpn: "S2B-PH-SM4-TB (LF)(SN)", footprint: "air_mouse:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal", description: "JST PH 2-Pin 2.00 mm Pitch Right-Angle SMT Header"}
+  - {refs: [SW1], role: power_switch, mpn: "PCM12SMTR", footprint: "Button_Switch_SMD:SW_SPDT_PCM12", description: "C&K PCM12SMTR Ultra-Miniature SPDT Side-Actuated Gull-Wing SMT Slide Switch"}
+  - {refs: [SW2, SW3, SW4, SW5, SW6, SW7], role: tactile_switch, mpn: "KMR211NGLFS", footprint: "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2", description: "C&K KMR2 4.2x2.8 mm Gull-Wing SMT Tactile Switch"}
+  - {refs: [R1, R2], role: cc_pulldown, mpn: "RC0603FR-07 5K1L", footprint: "Resistor_SMD:R_0603_1608Metric", description: "5.1 kOhm 1% 0603 Chip Resistor"}
+  - {refs: [R3, R4, R5, R6], role: i2c_and_prog_2k2, mpn: "ERA3AEB222V", footprint: "Resistor_SMD:R_0603_1608Metric", description: "2.2 kOhm 0.1% 0603 Chip Resistor"}
+  - {refs: [R7, R8, R9, R10], role: pull_10k, mpn: "RS-03K103JT", footprint: "Resistor_SMD:R_0603_1608Metric", description: "10 kOhm 5% 0603 Chip Resistor"}
+  - {refs: [R11, R12], role: led_resistor_1k, mpn: "CR0603-FX-1001ELF", footprint: "Resistor_SMD:R_0603_1608Metric", description: "1.0 kOhm 1% 0603 Chip Resistor"}
+  - {refs: [R13, R14], role: vbat_div_470k, mpn: "RC0603FR-10470KL", footprint: "Resistor_SMD:R_0603_1608Metric", description: "470 kOhm 1% 0603 Chip Resistor"}
+  - {refs: [C1, C2], role: bulk_cap_10u, mpn: "GRM188R6YA106MA73D", footprint: "Capacitor_SMD:C_0603_1608Metric", description: "10 uF 35V X5R 0603 MLCC"}
+  - {refs: [C3, C4, C5, C6], role: rail_cap_4u7, mpn: "CL10A475KO8NNNC", footprint: "Capacitor_SMD:C_0603_1608Metric", description: "4.7 uF 16V X5R 0603 MLCC"}
+  - {refs: [C7, C8, C9, C10, C11, C12, C13, C14], role: decouple_100n, mpn: "CC0603KRX7R9BB104", footprint: "Capacitor_SMD:C_0603_1608Metric", description: "100 nF 50V X7R 0603 MLCC"}
+
+purchased:
+  - id: lipo_602030
+    description: "500 mAh 3.7 V 1S 602030 LiPo Pouch Battery with PCM and 2-Pin JST-PH 2.0 mm Plug"
+    url: "https://robu.in/product-category/batteries/lipo-batteries/"
+    dims_mm: [30.0, 20.0, 6.0]
+    position_mm: [28.0, -27.0, -7.5]
+    dims_source: "IEC/industry 602030 pouch specification: 6.0 mm max thickness x 20.0 mm width x 30.0 mm length"
+    model: case/purchased/lipo_602030.stl
+    color: "#3a6ea5"
+
+enclosure:
+  process: fdm
+  wall_mm: 1.8
+  clearance_floor_mm: 0.2
+  parts:
+    - {id: bottom_shell, file: case/out/bottom_shell.stl, role: shell, material: PETG, color: "#2b3038", description: "Lower wand shell with 602030 LiPo cradle, 4x M2 PCB standoff bosses, and snap-fit catch ledges"}
+    - {id: buttons, file: case/out/buttons.stl, role: button, material: PETG, color: "#e05a33", description: "4 flanged top button caps (Left, Right, Scroll, Recenter) captured beneath top_shell"}
+    - {id: power_slider, file: case/out/power_slider.stl, role: button, material: PETG, color: "#d8dee9", description: "Captured side slide switch actuator cap engaging SW1"}
+    - {id: top_shell, file: case/out/top_shell.stl, role: shell, material: PETG, color: "#eceff4", description: "Contoured upper wand shell with cantilever snap hooks, USB-C port bezel, switch openings, and LED windows"}
+
+assembly:
+  - {part: bottom_shell, travel_mm: 0, held_by: base}
+  - {part: lipo_602030, direction: [0, 0, -1], travel_mm: 24.0, may_touch: [bottom_shell], held_by: adhesive, held_with: [bottom_shell], note: "602030 LiPo seated on PSA pad inside lower cradle"}
+  - {part: pcba, direction: [0, 0, -1], travel_mm: 28.0, may_touch: [bottom_shell], held_by: captured, held_with: [bottom_shell, top_shell], note: "PCBA lowers onto 4x M2 bosses and locating pins, trapped from above by top_shell ribs"}
+  - {part: power_slider, direction: [0, -1, 0], travel_mm: 18.0, may_touch: [bottom_shell, pcba], held_by: captured, held_with: [bottom_shell, top_shell], note: "Side slider cap drops onto SW1 stem in side channel prior to top_shell closure"}
+  - {part: buttons, direction: [0, 0, -1], travel_mm: 26.0, may_touch: [pcba], held_by: captured, held_with: [top_shell], note: "Flanged button caps rest above SW2..SW5 plungers and are captured by top_shell openings"}
+  - {part: top_shell, direction: [0, 0, -1], travel_mm: 32.0, may_touch: [bottom_shell, pcba, buttons, power_slider], held_by: snap, held_with: [bottom_shell], note: "Upper shell snaps onto bottom_shell via 4 cantilever barbs"}
+
+actuators:
+  - {id: A1, feature: F1, case_part: buttons, target: {part: pcba, ref: SW2}, kind: push, element_axis: [0, 0, -1], travel_mm: 0.30, source: "C&K KMR2 datasheet: top-actuated gull-wing SMT tactile switch, 0.25-0.30 mm travel"}
+  - {id: A2, feature: F2, case_part: buttons, target: {part: pcba, ref: SW3}, kind: push, element_axis: [0, 0, -1], travel_mm: 0.30, source: "C&K KMR2 datasheet: top-actuated gull-wing SMT tactile switch, 0.25-0.30 mm travel"}
+  - {id: A3, feature: F3, case_part: buttons, target: {part: pcba, ref: SW4}, kind: push, element_axis: [0, 0, -1], travel_mm: 0.30, source: "C&K KMR2 datasheet: top-actuated gull-wing SMT tactile switch, 0.25-0.30 mm travel"}
+  - {id: A4, feature: F4, case_part: buttons, target: {part: pcba, ref: SW5}, kind: push, element_axis: [0, 0, -1], travel_mm: 0.30, source: "C&K KMR2 datasheet: top-actuated gull-wing SMT tactile switch, 0.25-0.30 mm travel"}
+  - {id: A5, feature: F6, case_part: power_slider, target: {part: pcba, ref: SW1}, kind: slide, element_axis: [0, -1, 0], travel_mm: 0.50, source: "C&K PCM12SMTR datasheet: side-stem SPDT SMT slide switch"}
+
+requirements:
+  - {id: R1, text: "2-layer PCB with top-layer-only SMT assembly for LionCircuits", how_met: "2-layer 1.6 mm FR-4 ENIG stackup with 100% of BOM components placed on F.Cu (assembly_sides: [top])", quantity: "2 layers, 0 bottom parts"}
+  - {id: R2, text: "ESP32 wireless + USB controller, battery, 6-axis IMU, and ergonomic buttons", how_met: "ESP32-S3-WROOM-1 (BLE+USB), 500 mAh 602030 LiPo + MCP73831 charger + load share, LSM6DSLTR 6-axis IMU, 4 user + 2 service KMR2 tactile switches + PCM12SMTR power switch", quantity: "1 MCU, 6-axis IMU, 500 mAh LiPo, 7 switches"}
+  - {id: R3, text: "LionCircuits Flash-ready DFM and stocked BOM", how_met: "8 mil (0.2032 mm) min track/clearance, 0.40/0.75 mm vias, 0.40 mm edge clearance, 2x1 100x87 mm SMT panel, all 20 BOM lines live in-stock on LionCircuits", quantity: ">= 0.2032 mm track/space, >= 0.40 mm drill, 0 OOS parts"}
+  - {id: R4, text: "3D-printed snap-fit case and assembly video feedback loop", how_met: "Watertight manifold3d PETG top_shell, bottom_shell, buttons, power_slider, and lipo_602030 verified with mech.assembly/integration.assembly and rendered to docs/build-video.mp4", quantity: "0 mm collision interference, >= 8 s build video"}
+  - {id: R5, text: "Upload to LionCircuits cart and validate HSR Layout Bengaluru delivery lead time and cost", how_met: "Automated project creation, ENIG Flash quote, BOM/XY upload, procurement check, and Add-To-Cart via lioncircuits-order skill", quantity: "verified INR total + calendar days to HSR Layout"}
+
+decisions:
+  - {question: "PCB wand size for LionCircuits automated SMT?", choice: "100.0 x 34.0 mm R4.0 single board -> 2x1 100.0 x 87.0 mm mouse-bite panel", reason: "Meets LionCircuits 100 x 50 mm machine PCBA minimum in a 2-up panel instead of a 4-up 2x2 panel, cutting PCB/stencil area by 48%"}
+  - {question: "Power slide switch package?", choice: "C&K PCM12SMTR gull-wing SMT side-slide switch instead of through-hole OS102011MS2QN1", reason: "Preserves 100% pure top-side SMT assembly with official KiCad 10 STEP model"}
+  - {question: "Tactile switch family?", choice: "C&K KMR211NGLFS 4.2x2.8 mm gull-wing SMT tactile switch", reason: "In-stock on LionCircuits with exact 1:1 stock KiCad 10 footprint and STEP 3D model"}
+  - {question: "Design rule floor?", choice: "0.2032 mm (8 mil) track/clearance and 0.40/0.75 mm vias", reason: "Passes every LionCircuits tier simultaneously (MII, Custom, Rush, and 1-2d Flash ENIG)"}

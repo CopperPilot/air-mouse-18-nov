@@ -1,0 +1,20 @@
+{
+  "project": "air-mouse-18-nov",
+  "units": {
+    "git-and-oracle-init": {
+      "status": "passed",
+      "gates": {
+        "spec.valid": "PASS",
+        "inputs.present": "PASS",
+        "brand.clean": "PASS",
+        "scope.board_fits": "PASS"
+      }
+    },
+    "custom-footprints-and-3d-check": {"status": "in_progress"},
+    "schematic-capture-and-erc": {"status": "pending"},
+    "pcb-setup-placement-and-3d": {"status": "pending"},
+    "pcb-routing-zones-and-drc": {"status": "pending"},
+    "enclosure-cad-and-video-loop": {"status": "pending"},
+    "fab-package-and-lioncircuits-cart": {"status": "pending"}
+  }
+}
