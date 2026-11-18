@@ -3,15 +3,17 @@
   "units": {
     "git-and-oracle-init": {
       "status": "passed",
-      "gates": {
-        "spec.valid": "PASS",
-        "inputs.present": "PASS",
-        "brand.clean": "PASS",
-        "scope.board_fits": "PASS"
-      }
+      "gates": {"spec.valid": "PASS", "inputs.present": "PASS", "brand.clean": "PASS", "scope.board_fits": "PASS"}
     },
-    "custom-footprints-and-3d-check": {"status": "in_progress"},
-    "schematic-capture-and-erc": {"status": "pending"},
+    "custom-footprints-and-3d-check": {
+      "status": "passed",
+      "verified_bom_lines": 20,
+      "local_footprints": [
+        "air_mouse:ESP32-S3-WROOM-1",
+        "air_mouse:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal"
+      ]
+    },
+    "schematic-capture-and-erc": {"status": "in_progress"},
     "pcb-setup-placement-and-3d": {"status": "pending"},
     "pcb-routing-zones-and-drc": {"status": "pending"},
     "enclosure-cad-and-video-loop": {"status": "pending"},

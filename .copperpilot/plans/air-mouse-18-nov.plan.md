@@ -12,13 +12,13 @@ todos:
       Request Git/GitHub permission once, initialize local Git repo + private `CopperPilot/air-mouse-18-nov` remote, and
       write `.copperpilot/oracle/` (`design-oracle.json`, `provenance.jsonl`, `gates.json`) plus `rea/spec.yaml`
       contract (`spec.valid`, `brand.clean`).
-    status: open
+    status: done
   - id: custom-footprints-and-3d-check
     content: >-
       Verify all KiCad 10 symbols, footprints, pad-to-pin maps, and exact 3D models (`LC-USB-TYPEC-16PIN-CONNECTOR`,
       `OS102011MS2QN1`, `SKRPABE010`, `LSM6DSLTR`, `ESP32-S3`, `S2B-PH-SM4-TB`) in a project-local library if any stock
       footprint differs from datasheet land patterns.
-    status: open
+    status: done
   - id: schematic-capture-and-erc
     content: >-
       Capture the 5-block schematic (`USB-C + ESD`, `LiPo Charger + Load-Share + 3.3V LDO + Power Switch`,
