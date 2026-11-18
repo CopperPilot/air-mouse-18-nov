@@ -25,7 +25,7 @@ todos:
       `ESP32-S3-WROOM-1 Core + VBAT Sense`, `LSM6DSL 6-Axis IMU`, `Buttons + Status LEDs`) in staging, assign verified
       LionCircuits MPNs/footprints, pass `run_erc` (0 errors/warnings), `validate_schematic_layout`, and senior
       `schematic-reviewer` sweep, then promote and commit.
-    status: open
+    status: done
   - id: pcb-setup-placement-and-3d
     content: >-
       Configure 2-layer 1.6 mm ENIG Rush/Flash-safe design rules (`0.2032 mm` / 8 mil min track & clearance, `0.40/0.75

@@ -1,0 +1,46 @@
+signal_flow: "USB-C 5V/data and 1S LiPo enter on the left -> ESD clamp, 227 mA CC/CV charger, P-FET/Schottky load share, and switched 3.3V LDO -> ESP32-S3-WROOM-1 BLE/USB controller in the center -> LSM6DSL 6-axis IMU and ergonomic user controls/LEDs on the right"
+sheets:
+  - file: air-mouse-18-nov.kicad_sch
+    title: "AirMouse Main Schematic"
+    shows: "All 5 functional blocks on an A3 sheet with left-to-right power and signal flow"
+blocks:
+  - id: usb_esd
+    title: "USB-C INPUT & ESD PROTECTION"
+    purpose: "USB-C 16P 5V & USB 2.0 FS data entry, 5.1k CC1/CC2 sink pulldowns, USBLC6-4SC6Y rail-clamped VBUS+D+/D- ESD protection"
+    sheet: air-mouse-18-nov.kicad_sch
+    area: "top left"
+    refs: [J1, R1, R2, C6, U5]
+    in: [VBUS, USB_DP, USB_DN]
+    out: [VBUS, USB_DP, USB_DN]
+  - id: power_charger
+    title: "LIPO CHARGER, LOAD SHARE & 3.3V LDO"
+    purpose: "MCP73831 227 mA LiPo CC/CV charger (2x2.2k=4.4k PROG), JST-PH battery header, DMP3099L/MBR0540 automatic load sharing, PCM12SMTR slide switch gating AP2112K-3.3 LDO"
+    sheet: air-mouse-18-nov.kicad_sch
+    area: "bottom left"
+    refs: [U3, R5, R6, D2, R11, C3, J2, Q1, D1, R8, C4, SW1, R9, C2, U4, C5]
+    in: [VBUS, VBAT]
+    out: [VBAT, VSYS, +3V3]
+  - id: mcu_core
+    title: "ESP32-S3-WROOM-1 CORE & VBAT SENSE"
+    purpose: "ESP32-S3 BLE/USB HID MCU, +3V3 bulk/HF decoupling, EN RC reset + SW7, IO0 boot pull-up + SW6, 470k/470k VBAT_ADC divider"
+    sheet: air-mouse-18-nov.kicad_sch
+    area: "top center"
+    refs: [U1, C1, C7, R7, C8, SW7, R10, SW6, R13, R14, C11]
+    in: [+3V3, VBAT, USB_DP, USB_DN]
+    out: [I2C_SDA, I2C_SCL, IMU_INT1, IMU_INT2, BTN_L, BTN_R, BTN_SCROLL, BTN_RECENTER, LED_STATUS]
+  - id: imu_6axis
+    title: "6-AXIS IMU (LSM6DSL I2C 0x6A)"
+    purpose: "LSM6DSLTR 3D accelerometer + 3D gyroscope in I2C mode (CS=+3V3, SA0=GND -> 0x6A), 100nF VDD/VDDIO decoupling, 2.2k I2C pull-ups, INT1/INT2 interrupts"
+    sheet: air-mouse-18-nov.kicad_sch
+    area: "top right"
+    refs: [U2, C9, C10, R3, R4]
+    in: [+3V3, I2C_SDA, I2C_SCL]
+    out: [IMU_INT1, IMU_INT2]
+  - id: ui_controls
+    title: "USER BUTTONS & STATUS LED"
+    purpose: "Left, Right, Scroll, and Recenter KMR2 tactile switches with 100nF hardware debounce capacitors plus GPIO2 BLE/Status indicator LED"
+    sheet: air-mouse-18-nov.kicad_sch
+    area: "bottom right"
+    refs: [SW2, C12, SW3, C13, SW4, C14, SW5, D3, R12]
+    in: [+3V3, LED_STATUS]
+    out: [BTN_L, BTN_R, BTN_SCROLL, BTN_RECENTER]
