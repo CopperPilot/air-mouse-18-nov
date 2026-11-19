@@ -46,7 +46,7 @@ todos:
       `button_tree.stl`, `power_slider.stl`, plus `602030` LiPo model), run `rea-hw gates` (`mech.meshes`,
       `mech.openings`, `mech.assembly`, `integration.assembly`) and `rea-hw video`, inspect rendered frames/video with
       `read_image`, and iterate snaps/bosses/clearances until collision-free and visually verified.
-    status: open
+    status: done
   - id: fab-package-and-lioncircuits-cart
     content: >-
       Generate `fab/` artifacts + 2x1 (`100 x 87 mm`) panelized Gerbers/BOM/CPL via `rea-hw fab`, confirm billing
