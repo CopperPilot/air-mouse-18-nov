@@ -1,5 +1,14 @@
 {
   "project": "air-mouse-18-nov",
+  "overall_status": "passed",
+  "pytest": "52 passed, 6 skipped, 0 failed",
+  "rea_hw_gates": {
+    "PASS": 51,
+    "WARN": 1,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 6
+  },
   "units": {
     "git-and-oracle-init": {
       "status": "passed",
@@ -10,13 +19,42 @@
       "verified_bom_lines": 20,
       "local_footprints": [
         "air_mouse:ESP32-S3-WROOM-1",
-        "air_mouse:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal"
+        "air_mouse:LGA-14_3x2.5mm_P0.5mm_LSM6DSL",
+        "air_mouse:USB_C_Receptacle_16P_Horizontal",
+        "air_mouse:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal",
+        "air_mouse:SW_SPDT_PCM12"
       ]
     },
-    "schematic-capture-and-erc": {"status": "in_progress"},
-    "pcb-setup-placement-and-3d": {"status": "pending"},
-    "pcb-routing-zones-and-drc": {"status": "pending"},
-    "enclosure-cad-and-video-loop": {"status": "pending"},
-    "fab-package-and-lioncircuits-cart": {"status": "pending"}
+    "schematic-capture-and-erc": {
+      "status": "passed",
+      "erc_errors": 0,
+      "erc_warnings": 0,
+      "layout_issues": 0
+    },
+    "pcb-setup-placement-and-3d": {
+      "status": "passed",
+      "overlaps": 0,
+      "models_verified": 50
+    },
+    "pcb-routing-zones-and-drc": {
+      "status": "passed",
+      "drc_errors": 0,
+      "drc_warnings": 0,
+      "unconnected": 0,
+      "schematic_parity": 0
+    },
+    "enclosure-cad-and-video-loop": {
+      "status": "passed",
+      "mechanical_integration_gates": "17/17 PASS",
+      "build_video": "docs/build-video.mp4"
+    },
+    "fab-package-and-lioncircuits-cart": {
+      "status": "passed",
+      "pid": "256779",
+      "cart_project": "air-mouse-18-nov",
+      "cart_total_inr": 17519,
+      "estimated_dispatch": "2026-12-09",
+      "hsr_shipping": "DTDC Plus / Premium 1-2 working days (₹300)"
+    }
   }
 }

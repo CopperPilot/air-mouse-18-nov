@@ -1,0 +1,6 @@
+part,files,process,material,finish,qty,bbox_mm,volume_cm3,mass_g,service
+bottom_shell,bottom_shell.stl,fdm,PETG,,1,105.0x39.0x10.1,12.50,15.9,JLC3DP FDM (PLA/PETG/ABS)
+buttons,buttons.stl,fdm,PETG,,1,33.6x25.4x6.2,1.31,1.7,JLC3DP FDM (PLA/PETG/ABS)
+power_slider,power_slider.stl,fdm,PETG,,1,9.2x3.2x2.0,0.04,0.1,JLC3DP FDM (PLA/PETG/ABS)
+top_shell,top_shell.stl,fdm,PETG,,1,105.0x39.0x10.2,10.47,13.3,JLC3DP FDM (PLA/PETG/ABS)
+lipo_602030,,purchased,500 mAh 3.7 V 1S 602030 LiPo Pouch Battery with PCM and 2-Pin JST-PH 2.0 mm Plug,,1,30.0x20.0x6.0,,,https://robu.in/product-category/batteries/lipo-batteries/

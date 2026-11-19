@@ -53,8 +53,8 @@ todos:
       account in Chrome if `selected_billing_id` is null, upload to `order.lioncircuits.com` via `lioncircuits-order`,
       compare Flash (`1-2d`/`2-3d`) vs Standard (`5-6d`) lead times and HSR Layout Bengaluru shipping/total INR costs,
       add final approved configuration to cart, run full `rea-hw gates` + `pytest`, and push final Git commits.
-    status: open
-overall_status: running
+    status: done
+overall_status: completed
 ---
 
 # Implementation Plan — AirMouse (`air-mouse-18-nov`)
