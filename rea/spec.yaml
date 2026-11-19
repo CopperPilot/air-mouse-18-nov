@@ -39,7 +39,7 @@ fidelity:
     - {id: F3, name: scroll mode button, kind: button, view: front, center_mm: [54.5, 19.5], size_mm: [8.5, 8.5], implement: pcb+case, source: prompt, confidence: high}
     - {id: F4, name: recenter trigger button, kind: button, view: front, center_mm: [44.5, 19.5], size_mm: [8.5, 8.5], implement: pcb+case, source: prompt, confidence: high}
     - {id: F5, name: USB-C charging and HID port, kind: port, view: left, center_mm: [19.5, 6.0], size_mm: [9.8, 4.0], implement: pcb+case, source: prompt, confidence: high}
-    - {id: F6, name: side power slide switch, kind: switch, view: top, center_mm: [27.5, 6.4], size_mm: [7.6, 3.4], implement: pcb+case, source: prompt, confidence: high}
+    - {id: F6, name: side power slide switch, kind: switch, view: top, center_mm: [27.5, 6.8], size_mm: [7.6, 3.4], implement: pcb+case, source: prompt, confidence: high}
     - {id: F7, name: charge indicator LED window, kind: led, view: front, center_mm: [18.5, 11.5], size_mm: [2.2, 2.2], implement: pcb+case, source: prompt, confidence: high}
     - {id: F8, name: status BLE LED window, kind: led, view: front, center_mm: [60.5, 19.5], size_mm: [2.2, 2.2], implement: pcb+case, source: prompt, confidence: high}
 
@@ -95,10 +95,10 @@ board:
     - {x_mm: 72.0, y_mm: 4.0, drill_mm: 2.2, plated: false}
     - {x_mm: 72.0, y_mm: 30.0, drill_mm: 2.2, plated: false}
   placement:
-    - {ref: J1, role: usb_c, side: top, x_mm: 3.68, y_mm: 17.0, rot_deg: 270, tolerance_mm: 0.6, feature: F5, mates: "-x", mates_source: "GCT USB4105 drawing: mouth at +y_local = -x_board at 270 deg"}
-    - {ref: SW1, role: power_switch, side: top, x_mm: 25.0, y_mm: 2.0, rot_deg: 180, tolerance_mm: 0.6, feature: F6}
+    - {ref: J1, role: usb_c, side: top, x_mm: 3.52, y_mm: 17.0, rot_deg: 270, tolerance_mm: 0.6, feature: F5, mates: "-x", mates_source: "GCT USB4105 drawing: mouth at +y_local = -x_board at 270 deg"}
+    - {ref: SW1, role: power_switch, side: top, x_mm: 25.0, y_mm: 2.35, rot_deg: 180, tolerance_mm: 0.6, feature: F6}
     - {ref: D2, role: chg_led, side: top, x_mm: 16.0, y_mm: 9.0, rot_deg: 0, tolerance_mm: 0.8, feature: F7}
-    - {ref: J2, role: battery_jst, side: top, x_mm: 22.0, y_mm: 27.0, rot_deg: 90, tolerance_mm: 1.5, mates: "+x", mates_source: "JST S2B-PH-SM4-TB horizontal: mouth faces +x interior wire channel"}
+    - {ref: J2, role: battery_jst, side: top, x_mm: 21.5, y_mm: 26.5, rot_deg: 90, tolerance_mm: 1.5, mates: "+x", mates_source: "JST S2B-PH-SM4-TB horizontal: mouth at +y_local = +x_board at 90 deg"}
     - {ref: U2, role: imu_6axis, side: top, x_mm: 32.0, y_mm: 17.0, rot_deg: 0, tolerance_mm: 1.0}
     - {ref: SW5, role: btn_recenter, side: top, x_mm: 42.0, y_mm: 17.0, rot_deg: 0, tolerance_mm: 0.6, feature: F4}
     - {ref: SW4, role: btn_scroll, side: top, x_mm: 52.0, y_mm: 17.0, rot_deg: 0, tolerance_mm: 0.6, feature: F3}
@@ -112,16 +112,16 @@ board:
 
 bom:
   - {refs: [U1], role: mcu_ble_usb, mpn: "ESP32-S3", footprint: "air_mouse:ESP32-S3-WROOM-1", description: "Espressif ESP32-S3-WROOM-1 8 MB Flash BLE 5 + USB 2.0 MCU Module"}
-  - {refs: [U2], role: imu_6axis, mpn: "LSM6DSLTR", footprint: "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y", description: "STMicroelectronics 6-Axis MEMS Accelerometer + Gyroscope LGA-14"}
+  - {refs: [U2], role: imu_6axis, mpn: "LSM6DSLTR", footprint: "air_mouse:LGA-14_3x2.5mm_P0.5mm_LSM6DSL", description: "STMicroelectronics 6-Axis MEMS Accelerometer + Gyroscope LGA-14"}
   - {refs: [U3], role: lipo_charger, mpn: "mcp73831t-2aci/ot", footprint: "Package_TO_SOT_SMD:SOT-23-5", description: "Microchip 1S Li-Ion/LiPo CC/CV Charge Controller SOT-23-5"}
   - {refs: [U4], role: ldo_3v3, mpn: "ap2112k-3.3trg1", footprint: "Package_TO_SOT_SMD:SOT-23-5", description: "Diodes Inc 600 mA Low-Dropout 3.3 V Regulator SOT-23-5"}
   - {refs: [U5], role: usb_esd, mpn: "USBLC6-4SC6Y", footprint: "Package_TO_SOT_SMD:SOT-23-6", description: "STMicroelectronics Low-Capacitance USB 2.0 + VBUS ESD Protection SOT-23-6"}
   - {refs: [Q1], role: pfet_loadshare, mpn: "DMP3099L-7", footprint: "Package_TO_SOT_SMD:SOT-23", description: "Diodes Inc P-Channel Enhancement MOSFET -30V -3.8A SOT-23"}
   - {refs: [D1], role: schottky_vbus, mpn: "MBR0540", footprint: "Diode_SMD:D_SOD-123", description: "40 V 0.5 A Schottky Barrier Rectifier SOD-123"}
   - {refs: [D2, D3], role: indicator_led, mpn: "19-21/W1D-ANPHY/3T", footprint: "LED_SMD:LED_0603_1608Metric", description: "Everlight 0603 White SMD Indicator LED"}
-  - {refs: [J1], role: usb_c, mpn: "LC-USB-TYPEC-16PIN-CONNECTOR", footprint: "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal", description: "USB Type-C 16-Pin Receptacle Horizontal Top-Mount"}
+  - {refs: [J1], role: usb_c, mpn: "LC-USB-TYPEC-16PIN-CONNECTOR", footprint: "air_mouse:USB_C_Receptacle_16P_Horizontal", description: "USB Type-C 16-Pin Receptacle Horizontal Top-Mount"}
   - {refs: [J2], role: battery_jst, mpn: "S2B-PH-SM4-TB (LF)(SN)", footprint: "air_mouse:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal", description: "JST PH 2-Pin 2.00 mm Pitch Right-Angle SMT Header"}
-  - {refs: [SW1], role: power_switch, mpn: "PCM12SMTR", footprint: "Button_Switch_SMD:SW_SPDT_PCM12", description: "C&K PCM12SMTR Ultra-Miniature SPDT Side-Actuated Gull-Wing SMT Slide Switch"}
+  - {refs: [SW1], role: power_switch, mpn: "PCM12SMTR", footprint: "air_mouse:SW_SPDT_PCM12", description: "C&K PCM12SMTR Ultra-Miniature SPDT Side-Actuated Gull-Wing SMT Slide Switch"}
   - {refs: [SW2, SW3, SW4, SW5, SW6, SW7], role: tactile_switch, mpn: "KMR211NGLFS", footprint: "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2", description: "C&K KMR2 4.2x2.8 mm Gull-Wing SMT Tactile Switch"}
   - {refs: [R1, R2], role: cc_pulldown, mpn: "RC0603FR-07 5K1L", footprint: "Resistor_SMD:R_0603_1608Metric", description: "5.1 kOhm 1% 0603 Chip Resistor"}
   - {refs: [R3, R4, R5, R6], role: i2c_and_prog_2k2, mpn: "ERA3AEB222V", footprint: "Resistor_SMD:R_0603_1608Metric", description: "2.2 kOhm 0.1% 0603 Chip Resistor"}

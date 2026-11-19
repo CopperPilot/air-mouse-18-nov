@@ -32,7 +32,7 @@ todos:
       mm` vias, `0.40 mm` edge clearance), draw `100.0 x 34.0 mm` R4.0 outline + M2 mounting holes + ESP32 antenna
       keepout, place all components on `F.Cu` per `rea/spec.yaml` ergonomics, and verify 3D models via
       `review_pcb_footprint_3d_model`.
-    status: open
+    status: done
   - id: pcb-routing-zones-and-drc
     content: >-
       Route net groups headlessly via FreeRouting (`USB_D+/D-` 90-ohm-approximated short matched pair first, then power
