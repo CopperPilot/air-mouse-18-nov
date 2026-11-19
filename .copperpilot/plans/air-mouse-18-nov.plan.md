@@ -39,7 +39,7 @@ todos:
       rails `VBUS`/`VBAT`/`VSYS`/`+3V3`, then `I2C`/interrupts/buttons), pour `F.Cu`/`B.Cu` `GND` zones with stitching
       vias (outside antenna keepout), clear all silkscreen/DFM checks, and pass `run_drc` (0 violations, 0 unconnected,
       0 parity errors).
-    status: open
+    status: done
   - id: enclosure-cad-and-video-loop
     content: >-
       Build parametric snap-fit wand enclosure (`case/generate_case.py` -> `bottom_shell.stl`, `top_shell.stl`,
