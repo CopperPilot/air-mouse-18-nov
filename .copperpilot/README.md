@@ -11,6 +11,8 @@ Compact handheld wireless BLE/USB-HID AirMouse wand (`air-mouse-18-nov`) built w
 - Implementation plan: `./.copperpilot/plans/air-mouse-18-nov.plan.md`
 - Plan index: `./.copperpilot/PLANS.md`
 - BOM, Flash lead-time, panelization, and reference analysis: `./.copperpilot/notes/lioncircuits-bom-and-flash-analysis.md`
+- Live LionCircuits quote & cart verification (`PID 256779`): `./.copperpilot/notes/lioncircuits-quote-summary.md`
+- Live LionCircuits speed, BOM Flash-stock, and end-to-end timeline survey: `./.copperpilot/notes/lioncircuits-speed-and-bom-survey.md`
 - Installed skills:
   - `./.copperpilot/skills/kicad_lib_search/` — local KiCad 10 symbol/footprint/3D model search
   - `./.copperpilot/skills/lioncircuits-order/` — Chrome-driven `order.lioncircuits.com` quoting, BOM/XY upload, procurement review, and cart automation
