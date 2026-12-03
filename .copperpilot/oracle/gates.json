@@ -12,7 +12,12 @@
   "units": {
     "git-and-oracle-init": {
       "status": "passed",
-      "gates": {"spec.valid": "PASS", "inputs.present": "PASS", "brand.clean": "PASS", "scope.board_fits": "PASS"}
+      "gates": {
+        "spec.valid": "PASS",
+        "inputs.present": "PASS",
+        "brand.clean": "PASS",
+        "scope.board_fits": "PASS"
+      }
     },
     "custom-footprints-and-3d-check": {
       "status": "passed",
@@ -54,7 +59,27 @@
       "cart_project": "air-mouse-18-nov",
       "cart_total_inr": 17519,
       "estimated_dispatch": "2026-12-09",
-      "hsr_shipping": "DTDC Plus / Premium 1-2 working days (₹300)"
+      "hsr_shipping": "DTDC Plus / Premium 1-2 working days (\u20b9300)"
     }
+  },
+  "fab_readiness_2026-12-01": {
+    "status": "pending_user_waiver",
+    "erc_errors": 0,
+    "drc_errors": 0,
+    "drc_unconnected": 0,
+    "schematic_parity": 0,
+    "bom_lines_available_lioncircuits": "20/20",
+    "jlcpcb_dfm": {
+      "danger": 5,
+      "warning": 143,
+      "open_danger": "silkscreen over tented vias U3 pin1 (14.76,17.66) and U5 pin6 (11.98,15.30); waiver requires user confirmation"
+    },
+    "lioncircuits_project": {
+      "pid": 259913,
+      "in_cart": true,
+      "pcba_qty": 2,
+      "finish": "ENIG"
+    },
+    "note": "see .copperpilot/notes/fab-readiness-lioncircuits.md"
   }
 }
