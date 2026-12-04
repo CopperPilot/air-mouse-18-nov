@@ -18,11 +18,11 @@
    - **Silkscreen to pad / hole**: `0` dangers, `0` warnings.
    - **Pth without pad**: `16` warnings — verified via `dfm-details` that all `16` are the `8` intentional `np_thru_hole` mechanical/alignment holes (`J1` x2, `SW1` x2, `H1..H4` x4, counted across 2 outer copper layers) because JLCDFM's automatic drill parser classifies Excellon `.drl` files as `Plated drill layers`. All other `32` DFM checks report `0` dangers and `0` warnings.
 
-## 2. Lion Circuits Upload (`PID 260586`)
-- **Project**: `air-mouse-18-nov-dfm-clean` (`PID 260586`, `https://order.lioncircuits.com/projectdetails/260586/quotation?step=assembly`)
-- **Files Uploaded**: `fab/air-mouse-18-nov-gerbers.zip` (`100.00 x 34.00 mm`, 2-layer), `fab/air-mouse-18-nov-lc-bom.csv` (`20` lines / `46` parts), `fab/air-mouse-18-nov-cpl.csv` (`46` top-side placements).
-- **BOM & Quote Status**: `20/20` lines matched in stock (`0` needs review, `0` out of stock). Subtotal `₹15,777.29` (PCB fab `₹1,027.00` + PCBA `₹7,180.00` + Components `₹7,570.29`, before shipping & GST). Left ready before payment.
+## 2. Lion Circuits Upload (`PID 260838`)
+- **Project**: `air-mouse-18-nov-dfm-final` (`PID 260838`, `https://order.lioncircuits.com/projectdetails/260838/quotation?step=summary`)
+- **Files Uploaded**: `fab/air-mouse-18-nov-gerbers.zip` (`100.00 x 34.00 mm`, 2-layer, DFM-clean Dec 4 build), `fab/air-mouse-18-nov-lc-bom.csv` (`20` lines / `46` parts), `fab/air-mouse-18-nov-cpl.csv` (`46` top-side placements).
+- **BOM & Quote Status**: `20/20` lines matched in stock (`0` needs review, `0` out of stock). Subtotal `₹15,777.29` (PCB fab `₹1,027.00` + PCBA `₹7,180.00` + Components `₹7,570.29`, Standard shipping `₹0.00`, GST 18% `₹2,839.65`, Total `₹18,617.00` for 5 PCBs / 5 PCBAs; estimated dispatch `28 Dec`). Saved to cart; payment left to user.
 
 ## 3. Workspace Cleanup
-- Removed stale `fab/air-mouse-18-nov-gerbers.zip.prev` and temporary `air-mouse-18-nov-drc.rpt`.
+- Removed stale pre-DFM-fix 2x1 panel outputs (`fab/panel/`, `fab/air-mouse-18-nov-panel-gerbers.zip`, `fab/air-mouse-18-nov-panel-cpl.csv`, `fab/air-mouse-18-nov-panel-lc-bom.csv`), redundant pos exports (`fab/air-mouse-18-nov-pos-top.csv`, `fab/air-mouse-18-nov-pos-bottom.csv`, `fab/air-mouse-18-nov-pos.zip`), superseded notes (`fab-readiness-lioncircuits.md`, `jlcpcb-dfm-clear-run.md`), and `.history/`.
 - Synced `fab/gerbers/` with the final `fab/air-mouse-18-nov-gerbers.zip`.

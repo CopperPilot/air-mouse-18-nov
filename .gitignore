@@ -14,3 +14,5 @@ rea/runs/**/*.log
 .copperpilot/tmp/
 .copperpilot/references/
 .copperpilot/fab/
+.copperpilot/skills/
+.history/
