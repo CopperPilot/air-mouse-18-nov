@@ -12,12 +12,11 @@
    - Adjusted `SW7` `F.SilkS` lines (`y = ±1.74`, shortened around via `(72.58, 14.485)`) and moved `SW7` Reference text clear of `SW6`.
    - Moved `U1` Reference text clear of the new `GND` via at `(81.8, 16.5)`.
 3. **KiCad DRC Silkscreen (`2 -> 0`)**: Moved `SW1` top silkscreen line inward (`y = 2.05` local, `0.30 mm` inside `Edge.Cuts`) and resolved `SW6`/`SW7` Reference overlap.
-4. **Final JLCPCB DFM Run (`pcbUploadFileId=651288920937345026`)**:
-   - **Dangers**: `0`
-   - **Silkscreen to pad**: `0` warnings
-   - **Silkscreen to hole**: `0` dangers, `0` warnings
-   - **Via placed within a pad**: `0` warnings
-   - **Pth without pad**: `16` warnings (expected: 8 intentional `np_thru_hole` mechanical/alignment holes in `NPTH.drl` — `J1` x2, `SW1` x2, `H1..H4` x4 — counted across 2 outer layers).
+4. **Final JLCPCB DFM Run (`pcbUploadFileId=651627294793269250`)**:
+   - **Dangers**: `0` (resolved the `2` `Via to pad` dangers at `U5` pad `2` and `U3` pad `2` by relocating those `GND` stitching vias to `(9.35, 17.20)` and `(14.10, 19.55)` and nudging `/USB_DP` and `VBUS` for `>= 0.22 mm` clearance).
+   - **Via placed within a pad**: `0` warnings (down from `2`).
+   - **Silkscreen to pad / hole**: `0` dangers, `0` warnings.
+   - **Pth without pad**: `16` warnings — verified via `dfm-details` that all `16` are the `8` intentional `np_thru_hole` mechanical/alignment holes (`J1` x2, `SW1` x2, `H1..H4` x4, counted across 2 outer copper layers) because JLCDFM's automatic drill parser classifies Excellon `.drl` files as `Plated drill layers`. All other `32` DFM checks report `0` dangers and `0` warnings.
 
 ## 2. Lion Circuits Upload (`PID 260586`)
 - **Project**: `air-mouse-18-nov-dfm-clean` (`PID 260586`, `https://order.lioncircuits.com/projectdetails/260586/quotation?step=assembly`)
